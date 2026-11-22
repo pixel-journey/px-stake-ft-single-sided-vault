@@ -8,8 +8,13 @@ There is no single WAX "vault standard." Share math in this lab follows the usua
 | [docs.wax.io](https://docs.wax.io/) | WAX development |
 | [docs.eosnetwork.com](https://docs.eosnetwork.com/) | Actions, `on_notify`, permissions |
 | [WAX API reference](https://docs.wax.io/build/api-reference/) | Chain reads |
+| [ANTELOPE-PORTABILITY](https://github.com/pixel-journey/px-contract-examples-vault/blob/main/docs/ANTELOPE-PORTABILITY.md) | Share math vs symbol/precision |
 
 This lab has **no** `on_notify` and **no** per-account share ledger. First-depositor inflation is **demonstrated**, not fixed (see SECURITY.md).
+
+## Portability
+
+Floor-in / ceil-out share accounting ports. The token contract, symbol, and precision do not. When wired to Pixel Journey, **PXJ precision is always 8**. Do not claim a chain-wide vault standard.
 
 ## Related org labs
 
