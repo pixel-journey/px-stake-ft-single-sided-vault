@@ -21,6 +21,11 @@ export function emptyVault(): Vault {
   return { assets: 0n, shares: 0n };
 }
 
+/** True when assets and shares are both zero. */
+export function isEmpty(vault: Vault): boolean {
+  return vault.assets === 0n && vault.shares === 0n;
+}
+
 /**
  * Shares to mint for a deposit.
  * First depositor: 1:1.
