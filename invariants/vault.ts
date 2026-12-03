@@ -78,3 +78,20 @@ export function withdraw(
     assetsOut,
   };
 }
+
+/**
+ * Floor vs ceiling payout for the same burn.
+ * gap is ceil - floor. Educational only; withdraw uses the ceiling path.
+ */
+export function burnSpread(
+  vault: Vault,
+  sharesBurn: bigint
+): { floorOut: bigint; ceilOut: bigint; gap: bigint } {
+  assertAmount(sharesBurn);
+  if (sharesBurn === 0n) throw new Error("sharesBurn must be positive");
+  if (vault.shares === 0n) throw new Error("no shares");
+  if (sharesBurn > vault.shares) throw new Error("exceeds total shares");
+  const floorOut = (sharesBurn * vault.assets) / vault.shares;
+  const ceilOut = assetsForBurn(vault, sharesBurn);
+  return { floorOut, ceilOut, gap: ceilOut - floorOut };
+}
