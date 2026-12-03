@@ -95,3 +95,9 @@ export function burnSpread(
   const ceilOut = assetsForBurn(vault, sharesBurn);
   return { floorOut, ceilOut, gap: ceilOut - floorOut };
 }
+
+/** Floor assets per share. 0 when empty. Not a live NAV. */
+export function exchangeRateFloor(vault: Vault): bigint {
+  if (vault.shares === 0n) return 0n;
+  return vault.assets / vault.shares;
+}
