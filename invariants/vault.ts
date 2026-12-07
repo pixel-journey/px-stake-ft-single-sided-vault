@@ -89,6 +89,16 @@ export function withdraw(
   };
 }
 
+/** True when withdraw(sharesBurn) would succeed. */
+export function canWithdraw(vault: Vault, sharesBurn: bigint): boolean {
+  try {
+    withdraw(vault, sharesBurn);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Floor vs ceiling payout for the same burn.
  * gap is ceil - floor. Educational only; withdraw uses the ceiling path.
