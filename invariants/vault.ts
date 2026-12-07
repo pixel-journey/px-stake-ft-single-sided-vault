@@ -121,3 +121,8 @@ export function exchangeRateFloor(vault: Vault): bigint {
   if (vault.shares === 0n) return 0n;
   return vault.assets / vault.shares;
 }
+
+/** True when floor assets per share equals 1 (1:1 educational rate). */
+export function isUnitRate(vault: Vault): boolean {
+  return exchangeRateFloor(vault) === 1n;
+}
