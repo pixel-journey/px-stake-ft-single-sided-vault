@@ -31,6 +31,11 @@ export function hasShares(vault: Vault): boolean {
   return vault.shares > 0n;
 }
 
+/** True when no shares are outstanding. */
+export function isZeroShares(vault: Vault): boolean {
+  return vault.shares === 0n;
+}
+
 /**
  * Shares to mint for a deposit.
  * First depositor: 1:1.
