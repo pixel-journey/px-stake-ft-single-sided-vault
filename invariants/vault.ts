@@ -36,6 +36,11 @@ export function isZeroShares(vault: Vault): boolean {
   return vault.shares === 0n;
 }
 
+/** True when the vault holds a positive asset balance. No wasm. */
+export function hasAssets(vault: Vault): boolean {
+  return vault.assets > 0n;
+}
+
 /**
  * Shares to mint for a deposit.
  * First depositor: 1:1.
