@@ -2,6 +2,8 @@
 
 Educational share math for a one-asset vault. First deposit is 1:1; later deposits **floor** shares; burns **ceil** assets. First-depositor donation is demonstrated and zero-mint refused — not fully defended.
 
+`3` assets and `2` shares report a unit floor of `1`. The first share still burns for `2` and the second for `1`. [UNIT-IS-NOT-EVEN.md](UNIT-IS-NOT-EVEN.md).
+
 | Doc | Role |
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Beginner → masterclass |
